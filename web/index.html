@@ -67,7 +67,7 @@
 
 <section id="try"><div class="wrap">
   <h2>Live demo</h2>
-  <p class="sub">The app runs on a free Hugging Face Space. If it has been idle, the first load takes a minute or two while the models wake up.</p>
+  <p class="sub">The app runs on Modal. If it has been idle, the first load takes a minute or two while the models wake up.</p>
   <div class="app"><iframe id="space-frame" title="TruthLens AI live demo" loading="lazy" allow="clipboard-write"></iframe></div>
   <p class="note">Try: <em>Photo shows Air India flight AI 315 from Hong Kong on fire after landing in New Delhi</em></p>
 </div></section>
@@ -110,8 +110,8 @@ cd Truthlens_AI
 <footer><div class="wrap">TruthLens AI · <a href="https://github.com/Radhey777/Truthlens_AI">GitHub</a></div></footer>
 
 <script>
-  // The Hugging Face Space that runs the Gradio app.
-  const SPACE_URL = "https://upwan-truthlens-ai.hf.space";
+  // The Modal deployment that runs the Gradio app (modal_app.py).
+  const SPACE_URL = "https://singhupwan2005--truthlens-ai-ui.us-east.modal.run";
   document.getElementById("space-frame").src = SPACE_URL;
   document.getElementById("open-space").href = SPACE_URL;
 </script>
