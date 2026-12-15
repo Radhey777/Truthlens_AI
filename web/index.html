@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthLens AI · Multilingual fact-checking</title>
+<meta name="description" content="TruthLens AI checks claims, news screenshots and videos in English, Hindi and Hinglish against fact-checks and live web evidence.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+  :root { --bg:#0b0b0b; --card:#161616; --line:#262626; --ink:#f5f5f1; --muted:#a3a3a3; --red:#e50914; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, system-ui, sans-serif; line-height:1.6; }
+  a { color: inherit; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+  .strip { height:3px; background:var(--red); }
+  header { position:sticky; top:0; z-index:10; background:rgba(11,11,11,.9); backdrop-filter:blur(10px); border-bottom:1px solid #1f1f1f; }
+  header .wrap { display:flex; align-items:center; gap:16px; height:64px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .logo { width:38px; height:38px; border-radius:8px; background:var(--red); display:grid; place-items:center; font-weight:900; font-size:20px; box-shadow:0 0 22px rgba(229,9,20,.45); }
+  .brand b { font-size:19px; font-weight:800; } .brand b em { color:var(--red); font-style:normal; }
+  nav { margin-left:auto; display:flex; gap:24px; font-size:14.5px; }
+  nav a { text-decoration:none; color:#d4d4d4; } nav a:hover { color:#fff; }
+  .hero { padding:80px 0 60px; background: radial-gradient(900px 420px at 80% 0%, rgba(229,9,20,.32), transparent 65%), linear-gradient(180deg,#111,#0b0b0b); }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height:1.1; margin:0 0 18px; font-weight:900; letter-spacing:-.8px; text-wrap:balance; }
+  .hero p { font-size:18px; color:#cfcfcf; max-width:720px; margin:0; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; }
+  .btn.primary { background:var(--red); color:#fff; } .btn.primary:hover { background:#b20710; }
+  .btn.ghost { border:1px solid #3a3a3a; color:#eee; } .btn.ghost:hover { border-color:#666; }
+  section { padding:60px 0; border-top:1px solid #161616; }
+  h2 { font-size:28px; margin:0 0 8px; font-weight:800; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .app { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; }
+  .app iframe { display:block; width:100%; height:min(900px, 85vh); border:0; }
+  .note { color:var(--muted); font-size:13.5px; margin-top:10px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:16.5px; } .card p { margin:0; color:var(--muted); font-size:14.5px; }
+  .verdicts { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .v { padding:7px 14px; border-radius:6px; font-size:13.5px; font-weight:600; border:1px solid; }
+  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
+  .shots figure { margin:0; } .shots img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  .shots figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; overflow:auto; font-size:13.5px; color:#ddd; }
+  footer { padding:30px 0 50px; color:var(--muted); font-size:13.5px; border-top:1px solid #161616; }
+  @media (max-width:640px) { nav { display:none; } }
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<header><div class="wrap">
+  <a class="brand" href="#"><span class="logo">T</span><b>Truth<em>Lens</em> AI</b></a>
+  <nav><a href="#try">Try it</a><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="https://github.com/Radhey777/Truthlens_AI">GitHub</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Check a claim before you share it.</h1>
+  <p>TruthLens AI reads a claim, news screenshot or video in English, Hindi or Hinglish, looks for matching fact-checks and live web evidence, and returns a verdict with its sources and an explanation. When the evidence isn't there, it says so instead of guessing.</p>
+  <div class="cta">
+    <a class="btn primary" href="#try">Try the live demo</a>
+    <a class="btn ghost" id="open-space" href="#" target="_blank" rel="noopener">Open full screen ↗</a>
+    <a class="btn ghost" href="https://github.com/Radhey777/Truthlens_AI">Source code</a>
+  </div>
+</div></div>
+
+<section id="try"><div class="wrap">
+  <h2>Live demo</h2>
+  <p class="sub">The app runs on a free Hugging Face Space. If it has been idle, the first load takes a minute or two while the models wake up.</p>
+  <div class="app"><iframe id="space-frame" title="TruthLens AI live demo" loading="lazy" allow="clipboard-write"></iframe></div>
+  <p class="note">Try: <em>Photo shows Air India flight AI 315 from Hong Kong on fire after landing in New Delhi</em></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Retrieval first, models second, and an honest “can't verify” when nothing relevant turns up.</p>
+  <div class="grid">
+    <div class="card"><h3>1 · Understand the claim</h3><p>Detects the language (EN / HI / Hinglish), normalises the text and reads the headline from screenshots with OCR.</p></div>
+    <div class="card"><h3>2 · Find evidence</h3><p>Hybrid search (BM25 + multilingual-E5) over 17,600 previously fact-checked claims, plus live web search and the Google Fact Check API.</p></div>
+    <div class="card"><h3>3 · Verify</h3><p>A matching fact-check decides the verdict. Otherwise a fine-tuned XLM-R verifier and a multilingual NLI model read the evidence.</p></div>
+    <div class="card"><h3>4 · Explain</h3><p>Shows each evidence card with source, date and link, the module scores, and a plain-language explanation of the verdict.</p></div>
+  </div>
+  <div class="verdicts">
+    <span class="v" style="color:#22c55e;border-color:#22c55e55">✓ Supported</span>
+    <span class="v" style="color:#ff4d57;border-color:#e5091466">✕ Contradicted</span>
+    <span class="v" style="color:#f59e0b;border-color:#f59e0b55">! Misleading</span>
+    <span class="v" style="color:#9ca3af;border-color:#9ca3af55">? Insufficient evidence</span>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="sub">The interface is fully translated, so one language is never mixed with another.</p>
+  <div class="shots">
+    <figure><img src="https://raw.githubusercontent.com/Radhey777/Truthlens_AI/main/docs/demo_screenshot_en.png" alt="TruthLens AI in English" loading="lazy"><figcaption>English</figcaption></figure>
+    <figure><img src="https://raw.githubusercontent.com/Radhey777/Truthlens_AI/main/docs/demo_screenshot_hi.png" alt="TruthLens AI in Hindi" loading="lazy"><figcaption>Hindi</figcaption></figure>
+    <figure><img src="https://raw.githubusercontent.com/Radhey777/Truthlens_AI/main/docs/demo_screenshot_ta.png" alt="TruthLens AI in Tamil" loading="lazy"><figcaption>Tamil</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="local"><div class="wrap">
+  <h2>Run it locally</h2>
+  <p class="sub">Python 3.10 – 3.12, CPU is enough. The first run installs packages and downloads about 0.5 GB of models.</p>
+  <pre>git clone https://github.com/Radhey777/Truthlens_AI
+cd Truthlens_AI
+./run_demo.sh        # Windows: run_demo.bat</pre>
+</div></section>
+
+<footer><div class="wrap">TruthLens AI · <a href="https://github.com/Radhey777/Truthlens_AI">GitHub</a></div></footer>
+
+<script>
+  // The Hugging Face Space that runs the Gradio app.
+  const SPACE_URL = "https://upwan-truthlens-ai.hf.space";
+  document.getElementById("space-frame").src = SPACE_URL;
+  document.getElementById("open-space").href = SPACE_URL;
+</script>
+</body>
+</html>
