@@ -1,0 +1,61 @@
+{
+  "setting": "CPU, no Ollama (rule context extraction, earliest-date fallback, rule fusion), KB = data/demo_kb.jsonl only (BM25 + mE5-small), blank placeholder image",
+  "cases": [
+    {
+      "case": "Illustrative: 2020 photo re-posted as 2025 (synthetic)",
+      "expected": "Misleading",
+      "verdict": "Insufficient Evidence",
+      "claimed_date": "March 2025",
+      "original_date": null,
+      "evidence": []
+    },
+    {
+      "case": "BOOM: Pahalgam 'first image' of attacker (Apr 2025)",
+      "expected": "Misleading",
+      "verdict": "Misleading",
+      "claimed_date": "22 April 2025",
+      "original_date": "2021-10-01",
+      "evidence": [
+        "BOOM"
+      ]
+    },
+    {
+      "case": "Factly: old quake videos shared as Delhi earthquake (Feb 2025)",
+      "expected": "Misleading",
+      "verdict": "Misleading",
+      "claimed_date": "17 February 2025",
+      "original_date": "2018-11-30",
+      "evidence": [
+        "Factly"
+      ]
+    },
+    {
+      "case": "WebQoof: 2022 Muscat photo shared as AI 315 Delhi fire (Jul 2025)",
+      "expected": "Misleading",
+      "verdict": "Misleading",
+      "claimed_date": "2025-07-23",
+      "original_date": "2022-09-01",
+      "evidence": [
+        "The Quint (WebQoof)"
+      ]
+    },
+    {
+      "case": "unrelated control",
+      "expected": "Insufficient Evidence",
+      "verdict": "Insufficient Evidence",
+      "claimed_date": "2025-05-01",
+      "original_date": null,
+      "evidence": []
+    },
+    {
+      "case": "Hindi earthquake",
+      "expected": "Misleading",
+      "verdict": "Misleading",
+      "claimed_date": "2025",
+      "original_date": "2018-11-30",
+      "evidence": [
+        "Factly"
+      ]
+    }
+  ]
+}

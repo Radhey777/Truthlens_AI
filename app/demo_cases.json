@@ -1,0 +1,21 @@
+[
+  {"name": "Illustrative: 2020 photo re-posted as 2025 (synthetic)",
+   "status": "built-in illustrative case; evidence is a synthetic demo KB entry, clearly labelled",
+   "text": "Aaj 2025 mein is bhai ne flood mein ek aadmi ki madad ki, salute! #humanity (Instagram, March 2025)",
+   "post_date": "2025-03-10", "image": null, "expected": "Misleading"},
+  {"name": "BOOM: Pahalgam 'first image' of attacker (Apr 2025)",
+   "status": "CANDIDATE - pending team approval",
+   "text": "First image of the terrorist opening fire on tourists in Pahalgam, 22 April 2025",
+   "post_date": "2025-04-23", "image": null, "expected": "Misleading",
+   "source": "https://www.boomlive.in/fact-check/pahalgam-terrorist-attack-kashmir-indian-army-viral-photo-fact-check-28355"},
+  {"name": "Factly: old quake videos shared as Delhi earthquake (Feb 2025)",
+   "status": "CANDIDATE - pending team approval",
+   "text": "Delhi earthquake ka video aaj subah 17 February 2025, dekhiye kitna khatarnak tha",
+   "post_date": "2025-02-17", "image": null, "expected": "Misleading",
+   "source": "https://factly.in/old-and-unrelated-videos-are-falsely-shared-as-those-from-the-recent-delhi-earthquake"},
+  {"name": "WebQoof: 2022 Muscat photo shared as AI 315 Delhi fire (Jul 2025)",
+   "status": "CANDIDATE - pending team approval",
+   "text": "Photo shows Air India flight AI 315 from Hong Kong on fire after landing in New Delhi",
+   "post_date": "2025-07-23", "image": null, "expected": "Misleading",
+   "source": "https://www.thequint.com/amp/story/news/webqoof/old-2022-photo-from-oman-falsely-linked-to-air-india-ai315-hong-kong-delhi-flight-fire-fact-check"}
+]

@@ -1,0 +1,10 @@
+seed: 42
+dataset: xfact
+including_en: true
+split: test
+drop_factcheck_snippets: false
+dense_models: [intfloat/multilingual-e5-small]
+modes: [bm25, dense, hybrid]
+rrf_k: 60
+candidates: 100
+ks: [1, 5, 10, 20, 50, 100]

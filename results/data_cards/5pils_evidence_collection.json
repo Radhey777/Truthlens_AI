@@ -1,0 +1,23 @@
+{
+  "urls": 6841,
+  "text_ok": 4781,
+  "text_ok_with_date": 4701,
+  "per_split_after_leakage_filter": {
+    "train": {
+      "images": 1008,
+      "images_with_>=1_evidence_after_filter": 533,
+      "mean_evidence_after_filter": 2.44
+    },
+    "val": {
+      "images": 167,
+      "images_with_>=1_evidence_after_filter": 88,
+      "mean_evidence_after_filter": 2.79
+    },
+    "test": {
+      "images": 501,
+      "images_with_>=1_evidence_after_filter": 277,
+      "mean_evidence_after_filter": 2.78
+    }
+  },
+  "collected_from": "TruthLens dev sandbox, 2026-10-29, trafilatura, 8 threads"
+}

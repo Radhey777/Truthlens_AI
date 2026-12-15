@@ -1,0 +1,21 @@
+# Demo (CPU is enough). torch CPU wheels are installed first by the launcher.
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+pyyaml>=6.0
+requests>=2.31
+regex>=2024.1
+ftfy>=6.1
+emoji>=2.10
+langid>=1.1.6
+rank-bm25>=0.2.2
+faiss-cpu>=1.8
+transformers>=4.44
+sentence-transformers>=3.0
+pillow>=10.0
+opencv-python-headless>=4.9
+open_clip_torch>=2.24
+gradio>=4.36
+ddgs>=9.0
+matplotlib>=3.8
+easyocr>=1.7               # reads the headline from news screenshots (installed separately by run_demo.bat)

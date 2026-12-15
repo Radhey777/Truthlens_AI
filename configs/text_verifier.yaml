@@ -1,0 +1,15 @@
+seed: 42
+dataset: xfact            # switches to indicclaimbuster automatically when available (see script)
+including_en: true
+misleading_to: REFUTES    # partly true/misleading -> REFUTES | NOT_ENOUGH_INFO | drop
+drop_factcheck_snippets: true   # leakage control: remove snippets from fact-check domains
+use_metadata: true        # claimant + site + date as extra text (X-FACT paper setting)
+model_name: xlm-roberta-base   # alternative: google/muril-base-cased
+max_length: 384
+epochs: 3
+lr: 2.0e-5
+batch_size: 16
+grad_accum: 2
+fp16: true
+max_train: null           # e.g. 8000 to fit a short Colab session
+ckpt_dir: checkpoints/text_verifier

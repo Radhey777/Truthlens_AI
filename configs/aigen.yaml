@@ -1,0 +1,13 @@
+seed: 42
+train_generator: stable_diffusion_v_1_4
+cross_generators: [Midjourney, ADM]      # whichever are downloaded
+n_train_per_class: 12000                 # 24K train images total; fits Colab + Drive
+n_val_per_class: 1000
+n_test_per_class: 3000                   # from GenImage val split (official held-out)
+debias_jpeg: true                        # re-encode all images to JPEG q96 (see data/genimage.py)
+clip_arch: ViT-L-14
+clip_pretrained: openai
+head_hidden: 512                         # 0 = linear probe
+resnet_epochs: 3
+resnet_batch: 64
+robustness: [clean, jpeg_q90, jpeg_q75, jpeg_q50, resize_0.5, resize_0.25, blur_1, blur_2, whatsapp]

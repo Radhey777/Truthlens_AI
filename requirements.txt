@@ -1,0 +1,26 @@
+# Colab already ships torch/torchvision with CUDA: do NOT reinstall them there.
+# Versions below are the ones the code was tested with in the TruthLens dev sandbox (lower bounds).
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+pyyaml>=6.0
+requests>=2.31
+openpyxl>=3.1          # IndicClaimBuster .xlsx
+regex>=2024.1          # Indic-safe tokenisation (\p{M})
+ftfy>=6.1
+emoji>=2.10
+langid>=1.1.6
+indic-transliteration>=2.3
+rank-bm25>=0.2.2
+faiss-cpu>=1.8         # faiss-gpu optional
+transformers>=4.44
+sentence-transformers>=3.0
+open_clip_torch>=2.24
+opencv-python-headless>=4.9
+# facenet-pytorch: install with `pip install facenet-pytorch --no-deps` (its pins would downgrade torch). Optional.
+pillow>=10.0
+trafilatura>=1.8       # 5Pils evidence text extraction
+gradio>=4.36
+ddgs>=9.0              # optional web search
+pytest>=8.0

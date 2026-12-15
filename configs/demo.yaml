@@ -1,0 +1,26 @@
+# Demo configuration (used by run_demo.bat / run_demo.sh). Paths are relative to the project folder.
+# To add a module later, just put its model file at the path below; the app picks it up on restart.
+ocr: true                                   # image without text: read the headline from the screenshot (EasyOCR)
+use_llm: false                              # true = use Ollama for claim extraction/explanations (slow on a laptop CPU)
+llm_model: qwen2.5:7b-instruct-q4_K_M      # optional: only used if use_llm is true and Ollama is running
+vlm_model: qwen2.5vl:7b                     # optional
+dense_model: intfloat/multilingual-e5-small
+reranker: null
+kb_index: indexes/kb_demo                   # 17.6K previously fact-checked claims (built by scripts/build_demo_kb.py)
+verifier_ckpt: models/text_verifier         # XLM-R claim verifier folder (from Kaggle text_verifier_model.zip)
+aigen_head: models/aigen_head.pt            # ADD LATER: AI-generated image detector (scripts/train_aigen.py)
+clip_arch: ViT-L-14
+clip_pretrained: openai
+video_ckpt: models/video_deepfake.pt        # ADD LATER: deepfake video model (scripts/train_video.py)
+fusion_model: null                          # rule-based fusion (transparent) for the demo
+top_k: 8
+min_dense: 0.85
+min_bm25_frac: 0.3
+factcheck_match: 0.90                       # similarity needed to treat a stored fact-check as "the same claim"
+factcheck_match_api: 0.86
+use_factcheck_api: true                     # needs GOOGLE_FACTCHECK_API_KEY (optional)
+use_web_search: fallback                    # live web search (ddgs) when no stored fact-check matches; false = off
+web_results: 8
+web_min_cos: 0.80                           # drop web results that are not about the claim
+nli_model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7   # reads web results (general multilingual NLI, MIT)
+rule_thresholds: {ai_gen: 2.0, margin: 0.2}               # photo detector is advisory in the demo (never decides the verdict alone)

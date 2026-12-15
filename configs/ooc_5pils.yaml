@@ -1,0 +1,9 @@
+seed: 42
+split: test
+max_items: null           # set e.g. 100 for a quick run
+max_evidence: 10
+drop_factcheck_sites: true
+llm_model: qwen2.5:7b-instruct-q4_K_M
+vlm_model: qwen2.5vl:7b
+run_no_rag_baseline: true
+mismatch_threshold: 0.6

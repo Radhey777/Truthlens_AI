@@ -1,0 +1,4 @@
+seed: 42
+dev_frac: 0.3
+kinds: [logreg, mlp]
+abstain_grid: [0.3, 0.9, 25]

@@ -1,0 +1,8 @@
+# Model used by the demo: no metadata (a real post has no fact-checker site/claimant),
+# 10% of English PolitiFact claims held out as an English test set.
+base: text_verifier.yaml
+use_metadata: false
+en_holdout_frac: 0.1
+epochs: 2
+max_length: 256
+ckpt_dir: checkpoints/text_verifier_demo

@@ -1,0 +1,608 @@
+{
+  "dataset": "xfact",
+  "fallback": true,
+  "train_size": 28440,
+  "variants": {
+    "claim+metadata": {
+      "C": 1.0,
+      "dev_macro_f1": 0.5004759254249551,
+      "splits": {
+        "test": {
+          "n": 3738,
+          "accuracy": 0.6712145532370252,
+          "macro_f1": 0.5225665060168442,
+          "weighted_f1": 0.6966404405428701,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.5466360856269113,
+              "recall": 0.6211989574283232,
+              "f1": 0.5815372102480684,
+              "support": 1151
+            },
+            "REFUTES": {
+              "precision": 0.855036855036855,
+              "recall": 0.7013301088270859,
+              "f1": 0.770593445527015,
+              "support": 2481
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.13670886075949368,
+              "recall": 0.5094339622641509,
+              "f1": 0.2155688622754491,
+              "support": 106
+            }
+          },
+          "confusion_matrix": [
+            [
+              715,
+              277,
+              159
+            ],
+            [
+              559,
+              1740,
+              182
+            ],
+            [
+              34,
+              18,
+              54
+            ]
+          ],
+          "auc_ovr_macro": 0.8077517164790958,
+          "per_language": {
+            "ar": {
+              "n": 309,
+              "accuracy": 0.9547,
+              "macro_f1": 0.3256
+            },
+            "de": {
+              "n": 142,
+              "accuracy": 0.8873,
+              "macro_f1": 0.3134
+            },
+            "es": {
+              "n": 183,
+              "accuracy": 0.3224,
+              "macro_f1": 0.2849
+            },
+            "hi": {
+              "n": 170,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "id": {
+              "n": 393,
+              "accuracy": 0.9186,
+              "macro_f1": 0.3984
+            },
+            "it": {
+              "n": 190,
+              "accuracy": 0.5789,
+              "macro_f1": 0.3613
+            },
+            "ka": {
+              "n": 307,
+              "accuracy": 0.443,
+              "macro_f1": 0.3364
+            },
+            "pl": {
+              "n": 267,
+              "accuracy": 0.5468,
+              "macro_f1": 0.2936
+            },
+            "pt": {
+              "n": 1121,
+              "accuracy": 0.5727,
+              "macro_f1": 0.4685
+            },
+            "ro": {
+              "n": 140,
+              "accuracy": 0.6643,
+              "macro_f1": 0.4187
+            },
+            "sr": {
+              "n": 126,
+              "accuracy": 0.8254,
+              "macro_f1": 0.3014
+            },
+            "ta": {
+              "n": 221,
+              "accuracy": 0.7421,
+              "macro_f1": 0.4324
+            },
+            "tr": {
+              "n": 169,
+              "accuracy": 0.6095,
+              "macro_f1": 0.3729
+            }
+          },
+          "majority_macro_f1": 0.26595915742080717,
+          "majority_accuracy": 0.6637239165329053
+        },
+        "ood": {
+          "n": 2127,
+          "accuracy": 0.765867418899859,
+          "macro_f1": 0.41387249451144753,
+          "weighted_f1": 0.7443718233945825,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.3418803418803419,
+              "recall": 0.40404040404040403,
+              "f1": 0.37037037037037035,
+              "support": 297
+            },
+            "REFUTES": {
+              "precision": 0.8510998307952623,
+              "recall": 0.8923713778829095,
+              "f1": 0.8712471131639723,
+              "support": 1691
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 139
+            }
+          },
+          "confusion_matrix": [
+            [
+              120,
+              177,
+              0
+            ],
+            [
+              179,
+              1509,
+              3
+            ],
+            [
+              52,
+              87,
+              0
+            ]
+          ],
+          "auc_ovr_macro": 0.7464345753361973,
+          "per_language": {
+            "hi": {
+              "n": 346,
+              "accuracy": 0.9971,
+              "macro_f1": 0.3329
+            },
+            "id": {
+              "n": 572,
+              "accuracy": 0.9388,
+              "macro_f1": 0.3228
+            },
+            "it": {
+              "n": 240,
+              "accuracy": 0.3542,
+              "macro_f1": 0.2699
+            },
+            "pt": {
+              "n": 420,
+              "accuracy": 0.8619,
+              "macro_f1": 0.4241
+            },
+            "tr": {
+              "n": 549,
+              "accuracy": 0.5464,
+              "macro_f1": 0.3157
+            }
+          },
+          "majority_macro_f1": 0.29526802863628426,
+          "majority_accuracy": 0.7950164551010813
+        },
+        "zeroshot": {
+          "n": 3327,
+          "accuracy": 0.740907724676886,
+          "macro_f1": 0.32258905330718485,
+          "weighted_f1": 0.6980659802028203,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.22105263157894736,
+              "recall": 0.05185185185185185,
+              "f1": 0.084,
+              "support": 405
+            },
+            "REFUTES": {
+              "precision": 0.8067504963600265,
+              "recall": 0.9172310007524455,
+              "f1": 0.8584507042253521,
+              "support": 2658
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.02857142857142857,
+              "recall": 0.022727272727272728,
+              "f1": 0.02531645569620253,
+              "support": 264
+            }
+          },
+          "confusion_matrix": [
+            [
+              21,
+              338,
+              46
+            ],
+            [
+              62,
+              2438,
+              158
+            ],
+            [
+              12,
+              246,
+              6
+            ]
+          ],
+          "auc_ovr_macro": 0.6142991472367157,
+          "per_language": {
+            "az": {
+              "n": 253,
+              "accuracy": 0.8142,
+              "macro_f1": 0.325
+            },
+            "bn": {
+              "n": 568,
+              "accuracy": 0.9982,
+              "macro_f1": 0.333
+            },
+            "fa": {
+              "n": 250,
+              "accuracy": 0.78,
+              "macro_f1": 0.2921
+            },
+            "fr": {
+              "n": 198,
+              "accuracy": 0.4949,
+              "macro_f1": 0.3085
+            },
+            "gu": {
+              "n": 129,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "mr": {
+              "n": 87,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "nl": {
+              "n": 166,
+              "accuracy": 0.7651,
+              "macro_f1": 0.3143
+            },
+            "no": {
+              "n": 406,
+              "accuracy": 0.7143,
+              "macro_f1": 0.2868
+            },
+            "pa": {
+              "n": 105,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "ru": {
+              "n": 441,
+              "accuracy": 0.4172,
+              "macro_f1": 0.2405
+            },
+            "si": {
+              "n": 79,
+              "accuracy": 0.962,
+              "macro_f1": 0.3269
+            },
+            "sq": {
+              "n": 645,
+              "accuracy": 0.6217,
+              "macro_f1": 0.2678
+            }
+          },
+          "majority_macro_f1": 0.2960735171261487,
+          "majority_accuracy": 0.7989179440937781
+        }
+      }
+    },
+    "claim+metadata+evidence": {
+      "C": 3.0,
+      "dev_macro_f1": 0.5077132928008125,
+      "splits": {
+        "test": {
+          "n": 3738,
+          "accuracy": 0.6952915997859818,
+          "macro_f1": 0.5304337519340018,
+          "weighted_f1": 0.7058357882074537,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.5455235204855842,
+              "recall": 0.6246741963509991,
+              "f1": 0.5824220332118266,
+              "support": 1151
+            },
+            "REFUTES": {
+              "precision": 0.8271383788625168,
+              "recall": 0.7444578798871423,
+              "f1": 0.783623249893933,
+              "support": 2481
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.17647058823529413,
+              "recall": 0.3113207547169811,
+              "f1": 0.22525597269624573,
+              "support": 106
+            }
+          },
+          "confusion_matrix": [
+            [
+              719,
+              353,
+              79
+            ],
+            [
+              559,
+              1847,
+              75
+            ],
+            [
+              40,
+              33,
+              33
+            ]
+          ],
+          "auc_ovr_macro": 0.8118818376496506,
+          "per_language": {
+            "ar": {
+              "n": 309,
+              "accuracy": 0.9579,
+              "macro_f1": 0.3262
+            },
+            "de": {
+              "n": 142,
+              "accuracy": 0.8873,
+              "macro_f1": 0.3134
+            },
+            "es": {
+              "n": 183,
+              "accuracy": 0.4754,
+              "macro_f1": 0.4354
+            },
+            "hi": {
+              "n": 170,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "id": {
+              "n": 393,
+              "accuracy": 0.9338,
+              "macro_f1": 0.4882
+            },
+            "it": {
+              "n": 190,
+              "accuracy": 0.5368,
+              "macro_f1": 0.351
+            },
+            "ka": {
+              "n": 307,
+              "accuracy": 0.5049,
+              "macro_f1": 0.412
+            },
+            "pl": {
+              "n": 267,
+              "accuracy": 0.588,
+              "macro_f1": 0.2916
+            },
+            "pt": {
+              "n": 1121,
+              "accuracy": 0.6093,
+              "macro_f1": 0.4816
+            },
+            "ro": {
+              "n": 140,
+              "accuracy": 0.6357,
+              "macro_f1": 0.3787
+            },
+            "sr": {
+              "n": 126,
+              "accuracy": 0.8254,
+              "macro_f1": 0.3522
+            },
+            "ta": {
+              "n": 221,
+              "accuracy": 0.7285,
+              "macro_f1": 0.4185
+            },
+            "tr": {
+              "n": 169,
+              "accuracy": 0.6036,
+              "macro_f1": 0.3898
+            }
+          },
+          "majority_macro_f1": 0.26595915742080717,
+          "majority_accuracy": 0.6637239165329053
+        },
+        "ood": {
+          "n": 2127,
+          "accuracy": 0.7498824635637047,
+          "macro_f1": 0.42753488304223936,
+          "weighted_f1": 0.741994654153951,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.3362255965292842,
+              "recall": 0.5218855218855218,
+              "f1": 0.40897097625329815,
+              "support": 297
+            },
+            "REFUTES": {
+              "precision": 0.8700120918984281,
+              "recall": 0.8509757539917209,
+              "f1": 0.860388639760837,
+              "support": 1691
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.08333333333333333,
+              "recall": 0.007194244604316547,
+              "f1": 0.013245033112582781,
+              "support": 139
+            }
+          },
+          "confusion_matrix": [
+            [
+              155,
+              142,
+              0
+            ],
+            [
+              241,
+              1439,
+              11
+            ],
+            [
+              65,
+              73,
+              1
+            ]
+          ],
+          "auc_ovr_macro": 0.7238640258412672,
+          "per_language": {
+            "hi": {
+              "n": 346,
+              "accuracy": 0.9971,
+              "macro_f1": 0.3329
+            },
+            "id": {
+              "n": 572,
+              "accuracy": 0.9353,
+              "macro_f1": 0.3222
+            },
+            "it": {
+              "n": 240,
+              "accuracy": 0.375,
+              "macro_f1": 0.2769
+            },
+            "pt": {
+              "n": 420,
+              "accuracy": 0.7524,
+              "macro_f1": 0.3935
+            },
+            "tr": {
+              "n": 549,
+              "accuracy": 0.5628,
+              "macro_f1": 0.3482
+            }
+          },
+          "majority_macro_f1": 0.29526802863628426,
+          "majority_accuracy": 0.7950164551010813
+        },
+        "zeroshot": {
+          "n": 3327,
+          "accuracy": 0.6765855124737,
+          "macro_f1": 0.3466683349050565,
+          "weighted_f1": 0.6782924517077538,
+          "per_class": {
+            "SUPPORTS": {
+              "precision": 0.20552147239263804,
+              "recall": 0.1654320987654321,
+              "f1": 0.18331053351573187,
+              "support": 405
+            },
+            "REFUTES": {
+              "precision": 0.8171557562076749,
+              "recall": 0.8171557562076749,
+              "f1": 0.8171557562076749,
+              "support": 2658
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.03498542274052478,
+              "recall": 0.045454545454545456,
+              "f1": 0.039538714991762765,
+              "support": 264
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              266,
+              72
+            ],
+            [
+              227,
+              2172,
+              259
+            ],
+            [
+              32,
+              220,
+              12
+            ]
+          ],
+          "auc_ovr_macro": 0.5909330688074302,
+          "per_language": {
+            "az": {
+              "n": 253,
+              "accuracy": 0.6403,
+              "macro_f1": 0.3334
+            },
+            "bn": {
+              "n": 568,
+              "accuracy": 0.9877,
+              "macro_f1": 0.3313
+            },
+            "fa": {
+              "n": 250,
+              "accuracy": 0.78,
+              "macro_f1": 0.2921
+            },
+            "fr": {
+              "n": 198,
+              "accuracy": 0.4444,
+              "macro_f1": 0.3223
+            },
+            "gu": {
+              "n": 129,
+              "accuracy": 0.9535,
+              "macro_f1": 0.3254
+            },
+            "mr": {
+              "n": 87,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "nl": {
+              "n": 166,
+              "accuracy": 0.7229,
+              "macro_f1": 0.317
+            },
+            "no": {
+              "n": 406,
+              "accuracy": 0.6724,
+              "macro_f1": 0.3069
+            },
+            "pa": {
+              "n": 105,
+              "accuracy": 1.0,
+              "macro_f1": 0.3333
+            },
+            "ru": {
+              "n": 441,
+              "accuracy": 0.1587,
+              "macro_f1": 0.1543
+            },
+            "si": {
+              "n": 79,
+              "accuracy": 0.8861,
+              "macro_f1": 0.3132
+            },
+            "sq": {
+              "n": 645,
+              "accuracy": 0.6155,
+              "macro_f1": 0.2767
+            }
+          },
+          "majority_macro_f1": 0.2960735171261487,
+          "majority_accuracy": 0.7989179440937781
+        }
+      }
+    }
+  },
+  "note": "metadata = claimant | site | claim date (X-FACT paper setting); evidence = snippets with fact-check domains removed"
+}

@@ -1,0 +1,20 @@
+# Inference pipeline. Relative paths resolve under $TRUTHLENS_DATA (Drive on Colab).
+llm_model: qwen2.5:7b-instruct-q4_K_M     # Ollama tag; alternative: llama3.1:8b-instruct-q4_K_M
+vlm_model: qwen2.5vl:7b                    # alternative: llava:7b
+dense_model: intfloat/multilingual-e5-small
+reranker: null                             # optional: BAAI/bge-reranker-v2-m3
+kb_index: indexes/kb_main                  # built by scripts/build_kb.py
+verifier_ckpt: checkpoints/text_verifier/best
+aigen_head: checkpoints/aigen/clip_mlp_sdv14.pt
+clip_arch: ViT-L-14
+clip_pretrained: openai
+video_ckpt: checkpoints/video/best.pt
+fusion_model: checkpoints/fusion/learned_logreg.pkl
+top_k: 8
+# Relevance gate for KB hits (heuristic defaults; tune on a dev set such as 5Pils-val / ICB dev).
+# mE5-small cosines between unrelated texts often reach 0.80-0.84, hence 0.85.
+min_dense: 0.85
+min_bm25_frac: 0.3
+use_factcheck_api: true                    # needs GOOGLE_FACTCHECK_API_KEY
+use_web_search: false
+rule_thresholds: {}

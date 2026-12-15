@@ -1,0 +1,10 @@
+workdir/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pt
+*.npz
+*.npy
+.env
+kaggle.json
+.venv/
