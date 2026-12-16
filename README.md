@@ -97,3 +97,9 @@ Seeds are fixed (`seed: 42` in every config). Every run appends its config, envi
 - **Indic tokenisation**: Python's `re` `\w` drops Devanagari vowel signs, which splits Hindi words into consonants. The tokenizer uses `regex` with `\p{M}`, and `tests/` covers this.
 
 See `RESULTS.md` for current numbers and status, and `docs/` for the label mapping and paper drafts.
+
+## Deployment
+
+- **App (Modal, free monthly credits):** `pip install modal && modal token new`, then `modal deploy modal_app.py`. Builds a CPU image with every demo model baked in and serves the Gradio app at a `*.modal.run` URL.
+- **App (Hugging Face Space, alternative):** `hf auth login`, then `./scripts/deploy_hf_space.sh <hf-username>/truthlens-ai`. The Space runs `space_app.py` (demo config, CPU) and downloads the XLM-R weights from Git LFS on first start. Gradio Spaces need a Hugging Face PRO account. Optional Space secret: `GOOGLE_FACTCHECK_API_KEY`.
+- **Landing page (Vercel):** `cd web && vercel deploy --prod`. A static page that embeds the Space; set `SPACE_URL` in `web/index.html` to your Space. The full app cannot run on Vercel itself (PyTorch + ~2 GB of models exceed its function size limit, and Gradio needs a long-running server).
