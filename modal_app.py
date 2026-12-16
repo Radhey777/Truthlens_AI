@@ -44,10 +44,16 @@ def _build_dense():
     from truthlens.retrieval.index import HybridRetriever
 
     kb = Path(REMOTE) / "indexes" / "kb_demo"
-    if (kb / "dense.npy").exists():
-        return
     with open(kb / "docs.pkl", "rb") as f:
         docs = pickle.load(f)
+    # Apply the current text of the hand-written demo fact-checks (data/demo_kb.jsonl) to the stored index.
+    import json
+
+    fixed = {r["id"]: r["text"] for r in map(json.loads, open(Path(REMOTE) / "data" / "demo_kb.jsonl"))}
+    for d in docs:
+        if d.doc_id in fixed:
+            d.text = fixed[d.doc_id]
+    print("Updated demo entries:", sum(d.doc_id in fixed for d in docs))
     HybridRetriever(dense_model="intfloat/multilingual-e5-small").build(docs).save(kb)
     print(f"Built dense index for {len(docs)} fact-checks")
 
