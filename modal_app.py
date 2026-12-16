@@ -32,6 +32,26 @@ def _load_app():
     return mod
 
 
+def _build_dense():
+    """indexes/kb_demo/dense.npy is not in git (*.npy is ignored), and without it the app cannot
+    match claims to stored fact-checks. Rebuild the multilingual-E5 embeddings from docs.pkl."""
+    import os
+    import pickle
+    import sys
+
+    os.environ.setdefault("TRUTHLENS_DATA", REMOTE)
+    sys.path.insert(0, REMOTE)
+    from truthlens.retrieval.index import HybridRetriever
+
+    kb = Path(REMOTE) / "indexes" / "kb_demo"
+    if (kb / "dense.npy").exists():
+        return
+    with open(kb / "docs.pkl", "rb") as f:
+        docs = pickle.load(f)
+    HybridRetriever(dense_model="intfloat/multilingual-e5-small").build(docs).save(kb)
+    print(f"Built dense index for {len(docs)} fact-checks")
+
+
 def _warm():
     """Load every model once (same steps as app.py's __main__), so downloads land in the image."""
     tl = _load_app()
@@ -70,6 +90,7 @@ image = (
     .add_local_dir(ROOT / "models", f"{REMOTE}/models", copy=True, ignore=["**/model.safetensors"])
     .run_commands(f"curl -fL --retry 3 -o {REMOTE}/models/text_verifier/model.safetensors {WEIGHTS_URL}")
     .env({"TRUTHLENS_DATA": REMOTE})
+    .run_function(_build_dense, cpu=8, memory=8192, timeout=1800)
     .run_function(_warm)
 )
 
